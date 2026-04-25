@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Only For Pooja 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+  /* ─── RESET & BASE ─────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose:    #e8365d;
+    --blush:   #ffb3c1;
+    --cream:   #fff0f3;
+    --deep:    #8b1a35;
+    --glass:   rgba(255,255,255,0.22);
+    --shadow:  rgba(200,50,80,0.18);
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: #1a0510;
+    font-family: 'Lato', sans-serif;
+  }
+
+  /* ─── ANIMATED GRADIENT BACKGROUND ─────────────────── */
+  .bg {
+    position: fixed; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse at 20% 50%, #5c0d2e 0%, #1a0510 60%),
+                radial-gradient(ellipse at 80% 20%, #7a1535 0%, transparent 55%);
+    animation: bgPulse 8s ease-in-out infinite alternate;
+  }
+  @keyframes bgPulse {
+    from { filter: brightness(1); }
+    to   { filter: brightness(1.25); }
+  }
+
+  /* ─── FLOATING PARTICLES CANVAS ────────────────────── */
+  #canvas { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+
+  /* ─── MAIN WRAPPER ──────────────────────────────────── */
+  .scene {
+    position: relative; z-index: 2;
+    width: 100%; height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ─── CARD ──────────────────────────────────────────── */
+  .card {
+    position: relative;
+    background: var(--glass);
+    backdrop-filter: blur(20px) saturate(1.6);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    border: 1.5px solid rgba(255,255,255,0.28);
+    border-radius: 32px;
+    padding: 52px 48px 44px;
+    max-width: 420px; width: 90%;
+    text-align: center;
+    box-shadow:
+      0 8px 40px var(--shadow),
+      0 0 0 1px rgba(255,255,255,0.08) inset,
+      0 60px 100px -30px rgba(232,54,93,0.25);
+    animation: cardIn 1.1s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes cardIn {
+    from { opacity:0; transform: translateY(60px) scale(0.88); }
+    to   { opacity:1; transform: translateY(0)    scale(1); }
+  }
+
+  /* glow ring on card */
+  .card::before {
+    content: '';
+    position: absolute; inset: -2px;
+    border-radius: 34px;
+    background: conic-gradient(from 0deg, var(--rose), var(--blush), var(--rose), var(--blush), var(--rose));
+    z-index: -1;
+    opacity: 0;
+    animation: ringGlow 3s 1.2s ease-in-out forwards;
+    filter: blur(6px);
+  }
+  @keyframes ringGlow {
+    0%   { opacity:0; }
+    40%  { opacity:0.55; }
+    100% { opacity:0.3; }
+  }
+
+  /* ─── EMOJIS ─────────────────────────────────────────── */
+  .emojis {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 18px;
+    animation: emojiFloat 2.4s ease-in-out infinite;
+  }
+  @keyframes emojiFloat {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
+  }
+
+  /* ─── HEADING ────────────────────────────────────────── */
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.35;
+    margin-bottom: 14px;
+    animation: fadeUp 0.8s 0.4s both;
+  }
+  .name {
+    color: var(--blush);
+    font-style: italic;
+    position: relative;
+    display: inline-block;
+  }
+  /* underline swoosh */
+  .name::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--rose), transparent);
+    border-radius: 2px;
+    animation: swoosh 2s 1.5s ease-in-out infinite;
+  }
+  @keyframes swoosh {
+    0%,100% { transform: scaleX(0.4); opacity:0.5; }
+    50%      { transform: scaleX(1);   opacity:1; }
+  }
+
+  /* ─── QUOTE ──────────────────────────────────────────── */
+  .quote {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.65);
+    font-style: italic;
+    margin-bottom: 32px;
+    line-height: 1.6;
+    animation: fadeUp 0.8s 0.65s both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(20px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  /* ─── BUTTONS ────────────────────────────────────────── */
+  .buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    min-height: 60px;
+    animation: fadeUp 0.8s 0.85s both;
+  }
+
+  button {
+    border: none; cursor: pointer;
+    border-radius: 50px;
+    font-family: 'Lato', sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    transition: transform 0.15s, box-shadow 0.15s;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  #yesBtn {
+    padding: 14px 36px;
+    background: linear-gradient(135deg, #e8365d, #c41e45);
+    color: #fff;
+    box-shadow: 0 4px 24px rgba(232,54,93,0.5), 0 0 0 0 rgba(232,54,93,0.4);
+    animation: yesHeartbeat 1.5s 2s ease-in-out infinite;
+    position: relative;
+    overflow: hidden;
+    z-index: 10;
+  }
+  #yesBtn::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.25), transparent);
+    border-radius: 50px;
+  }
+  #yesBtn:hover { transform: scale(1.08); }
+  #yesBtn:active { transform: scale(0.95); }
+  @keyframes yesHeartbeat {
+    0%,100% { box-shadow: 0 4px 24px rgba(232,54,93,0.5), 0 0 0 0 rgba(232,54,93,0.4); }
+    50%      { box-shadow: 0 4px 32px rgba(232,54,93,0.7), 0 0 0 12px rgba(232,54,93,0); }
+  }
+
+  #noBtn {
+    padding: 12px 28px;
+    background: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.7);
+    border: 1px solid rgba(255,255,255,0.2);
+    position: fixed;          /* detach from card so it can roam anywhere */
+    z-index: 999;
+    transition: none;         /* JS handles movement */
+    pointer-events: auto;
+  }
+
+  /* ─── FOOTER ─────────────────────────────────────────── */
+  .footer {
+    margin-top: 28px;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.38);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    animation: fadeUp 0.8s 1.05s both;
+  }
+
+  /* ─── YES OVERLAY ────────────────────────────────────── */
+  #yesOverlay {
+    position: fixed; inset: 0; z-index: 100;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at center, #7a1535, #1a0510);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.6s;
+  }
+  #yesOverlay.show {
+    opacity: 1; pointer-events: all;
+  }
+  #yesOverlay h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    color: #fff;
+    margin-bottom: 12px;
+    animation: popIn 0.6s cubic-bezier(.22,1,.36,1) both;
+  }
+  #yesOverlay p {
+    color: var(--blush);
+    font-size: 1.1rem;
+    max-width: 340px;
+    text-align: center;
+    line-height: 1.6;
+    animation: popIn 0.6s 0.15s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes popIn {
+    from { opacity:0; transform: scale(0.6); }
+    to   { opacity:1; transform: scale(1); }
+  }
+
+  /* ─── MUSIC HINT ─────────────────────────────────────── */
+  #musicHint {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    z-index: 50;
+    font-size: 0.72rem; color: rgba(255,255,255,0.38);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    animation: hintFade 3s 2.5s ease-in-out forwards;
+    opacity: 0;
+  }
+  @keyframes hintFade {
+    0%   { opacity:0; }
+    20%  { opacity:1; }
+    80%  { opacity:1; }
+    100% { opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background -->
+<div class="bg"></div>
+<canvas id="canvas"></canvas>
+
+<!-- Music hint -->
+<div id="musicHint">🎵 tap anywhere to unmute music</div>
+
+<!-- Main Card -->
+<div class="scene">
+  <div class="card">
+    <span class="emojis">🐱 ❤️</span>
+    <h1><span class="name">Pooja</span>,<br/>will you be my Valentine?</h1>
+    <p class="quote">"Every version of my future has one constant — you."</p>
+    <div class="buttons">
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+    <p class="footer">Some hearts don't ask… they already belong.</p>
+  </div>
+</div>
+
+<!-- Yes Overlay -->
+<div id="yesOverlay">
+  <h2>YAY 💖</h2>
+  <p>I knew it, Pooja! Can't wait for our forever 😘✨</p>
+</div>
+
+<script>
+/* ─────────────────────────────────────────────────────────
+   CANVAS: floating hearts + sparkles
+───────────────────────────────────────────────────────── */
+(function () {
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const HEARTS   = ['❤️','💗','💕','💖','🌸','✨','💝'];
+  const COLORS   = ['#e8365d','#ffb3c1','#ff6b91','#ff3366','#ffd6e0','#c41e45'];
+
+  function rand(min, max) { return Math.random() * (max - min) + min; }
+
+  function spawnParticle() {
+    return {
+      x:     rand(0, W),
+      y:     rand(H, H + 60),
+      size:  rand(10, 26),
+      speedY:rand(0.6, 2.2),
+      speedX:rand(-0.5, 0.5),
+      alpha: rand(0.55, 1),
+      rot:   rand(0, Math.PI * 2),
+      rotV:  rand(-0.015, 0.015),
+      char:  HEARTS[Math.floor(rand(0, HEARTS.length))],
+      type:  Math.random() > 0.3 ? 'heart' : 'dot',
+      color: COLORS[Math.floor(rand(0, COLORS.length))],
+      pulse: rand(0, Math.PI * 2),
+    };
+  }
+
+  for (let i = 0; i < 55; i++) {
+    const p = spawnParticle();
+    p.y = rand(0, H);   // start scattered
+    particles.push(p);
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    particles.forEach((p, i) => {
+      p.y    -= p.speedY;
+      p.x    += p.speedX + Math.sin(p.pulse) * 0.4;
+      p.rot  += p.rotV;
+      p.pulse+= 0.03;
+      p.alpha = 0.7 + Math.sin(p.pulse) * 0.3;
+
+      if (p.y < -40) {
+        particles[i] = spawnParticle();
+        return;
+      }
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.globalAlpha = p.alpha;
+
+      if (p.type === 'heart') {
+        ctx.font = `${p.size}px serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(p.char, 0, 0);
+      } else {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.size * 0.18, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 8;
+        ctx.fill();
+      }
+      ctx.restore();
+    });
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ─────────────────────────────────────────────────────────
+   WEB AUDIO: gentle heartbeat + tonal melody
+───────────────────────────────────────────────────────── */
+let audioCtx = null;
+let musicStarted = false;
+
+function startMusic() {
+  if (musicStarted) return;
+  musicStarted = true;
+
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+  // Master gain
+  const master = audioCtx.createGain();
+  master.gain.setValueAtTime(0, audioCtx.currentTime);
+  master.gain.linearRampToValueAtTime(0.32, audioCtx.currentTime + 2);
+  master.connect(audioCtx.destination);
+
+  // Reverb
+  const convolver = audioCtx.createConvolver();
+  const len = audioCtx.sampleRate * 2.5;
+  const impulse = audioCtx.createBuffer(2, len, audioCtx.sampleRate);
+  for (let c = 0; c < 2; c++) {
+    const d = impulse.getChannelData(c);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.5);
+  }
+  convolver.buffer = impulse;
+  convolver.connect(master);
+
+  const dry = audioCtx.createGain(); dry.gain.value = 0.6; dry.connect(master);
+  const wet = audioCtx.createGain(); wet.gain.value = 0.4; wet.connect(master);
+  convolver.connect(wet);
+
+  // Melody notes (C major love theme)
+  const melody = [
+    [523.25,0],[659.25,0.5],[783.99,1],[659.25,1.5],
+    [523.25,2],[587.33,2.5],[659.25,3],[523.25,3.5],
+    [493.88,4],[587.33,4.5],[659.25,5],[783.99,5.5],
+    [880,6],[783.99,6.5],[659.25,7],[523.25,7.5],
+  ];
+
+  function playMelody(startTime, loop) {
+    melody.forEach(([freq, t]) => {
+      const osc = audioCtx.createOscillator();
+      const g   = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      osc.connect(g); g.connect(dry);
+      const at = startTime + t;
+      g.gain.setValueAtTime(0, at);
+      g.gain.linearRampToValueAtTime(0.18, at + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.001, at + 0.45);
+      osc.start(at); osc.stop(at + 0.5);
+    });
+    if (loop) setTimeout(() => playMelody(audioCtx.currentTime, true), (8.5) * 1000);
+  }
+  playMelody(audioCtx.currentTime + 0.1, true);
+
+  // Soft heartbeat pad
+  function heartbeat() {
+    [0, 0.25].forEach(offset => {
+      const osc = audioCtx.createOscillator();
+      const g   = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = 60;
+      osc.connect(g); g.connect(dry);
+      const t = audioCtx.currentTime + offset;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(0.12, t + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+      osc.start(t); osc.stop(t + 0.25);
+    });
+    setTimeout(heartbeat, 900);
+  }
+  heartbeat();
+}
+
+// Start on first user gesture
+document.addEventListener('click', startMusic, { once: true });
+document.addEventListener('touchstart', startMusic, { once: true });
+
+/* ─────────────────────────────────────────────────────────
+   NO BUTTON: dodge the cursor / touch
+───────────────────────────────────────────────────────── */
+const noBtn = document.getElementById('noBtn');
+let noBtnX, noBtnY;
+
+// Initial position
+function initNoBtn() {
+  const r = noBtn.getBoundingClientRect();
+  noBtnX = r.left;
+  noBtnY = r.top;
+  noBtn.style.left = noBtnX + 'px';
+  noBtn.style.top  = noBtnY + 'px';
+}
+setTimeout(initNoBtn, 800);
+
+let noClickCount = 0;
+const taunts = [
+  'Nope! 😈','Run run 🏃','Catch me!','Nice try 😜',
+  'Not today!','Haha 😂','So close…','Impossible 😇',
+];
+
+function dodgeFrom(cx, cy) {
+  const margin = 60;
+  let nx = noBtnX, ny = noBtnY;
+  const dx = noBtnX + 40 - cx;
+  const dy = noBtnY + 20 - cy;
+  const dist = Math.sqrt(dx*dx + dy*dy) || 1;
+  const push = Math.max(150, 320 - dist);
+
+  nx = noBtnX + (dx / dist) * push;
+  ny = noBtnY + (dy / dist) * push;
+
+  // clamp to viewport
+  const bw = noBtn.offsetWidth || 90;
+  const bh = noBtn.offsetHeight || 44;
+  nx = Math.max(margin, Math.min(window.innerWidth  - bw - margin, nx));
+  ny = Math.max(margin, Math.min(window.innerHeight - bh - margin, ny));
+
+  noBtnX = nx; noBtnY = ny;
+  noBtn.style.transition = 'left 0.22s cubic-bezier(.22,1,.36,1), top 0.22s cubic-bezier(.22,1,.36,1)';
+  noBtn.style.left = nx + 'px';
+  noBtn.style.top  = ny + 'px';
+
+  noClickCount++;
+  if (noClickCount <= taunts.length) {
+    noBtn.textContent = taunts[noClickCount - 1];
+    setTimeout(() => { if(noClickCount < taunts.length) noBtn.textContent = 'No 🙈'; }, 1000);
+  }
+}
+
+// Mouse proximity detection
+document.addEventListener('mousemove', e => {
+  const r = noBtn.getBoundingClientRect();
+  const cx = r.left + r.width / 2;
+  const cy = r.top  + r.height / 2;
+  const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+  if (dist < 110) dodgeFrom(e.clientX, e.clientY);
+});
+
+// Touch events
+document.addEventListener('touchmove', e => {
+  const t = e.touches[0];
+  const r = noBtn.getBoundingClientRect();
+  const cx = r.left + r.width / 2;
+  const cy = r.top  + r.height / 2;
+  const dist = Math.hypot(t.clientX - cx, t.clientY - cy);
+  if (dist < 130) dodgeFrom(t.clientX, t.clientY);
+}, { passive: true });
+
+noBtn.addEventListener('click',      e => { e.stopPropagation(); dodgeFrom(e.clientX, e.clientY); });
+noBtn.addEventListener('touchstart', e => {
+  const t = e.touches[0];
+  e.stopPropagation();
+  dodgeFrom(t.clientX, t.clientY);
+}, { passive: true });
+
+/* ─────────────────────────────────────────────────────────
+   YES BUTTON: celebration
+───────────────────────────────────────────────────────── */
+document.getElementById('yesBtn').addEventListener('click', () => {
+  startMusic();
+  celebrationBurst();
+  document.getElementById('yesOverlay').classList.add('show');
+});
+
+function celebrationBurst() {
+  // Extra burst of emoji hearts from center
+  const canvas = document.getElementById('canvas');
+  // The existing particle system will add to the effect naturally;
+  // we push 30 extra fast ones
+  const extra = [];
+  for (let i = 0; i < 40; i++) {
+    extra.push({
+      x: window.innerWidth  / 2 + (Math.random() - 0.5) * 80,
+      y: window.innerHeight / 2 + (Math.random() - 0.5) * 80,
+      vx: (Math.random() - 0.5) * 14,
+      vy: (Math.random() - 0.5) * 14 - 4,
+      alpha: 1, size: Math.random() * 28 + 14,
+      char: ['💖','💗','💕','✨','🌸','💝'][Math.floor(Math.random()*6)],
+    });
+  }
+
+  const ctx2 = canvas.getContext('2d');
+  let frame = 0;
+  (function burst() {
+    if (frame > 80) return;
+    extra.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.3; p.alpha -= 0.012;
+      if (p.alpha < 0) return;
+      ctx2.save();
+      ctx2.globalAlpha = Math.max(0, p.alpha);
+      ctx2.font = `${p.size}px serif`;
+      ctx2.textAlign = 'center';
+      ctx2.textBaseline = 'middle';
+      ctx2.fillText(p.char, p.x, p.y);
+      ctx2.restore();
+    });
+    frame++;
+    requestAnimationFrame(burst);
+  })();
+
+  // Play chime
+  if (audioCtx) {
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      o.connect(g); g.connect(audioCtx.destination);
+      const t = audioCtx.currentTime + i * 0.12;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(0.25, t + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.8);
+      o.start(t); o.stop(t + 0.85);
+    });
+  }
+}
+</script>
+</body>
+</html>
